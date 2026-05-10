@@ -40,6 +40,10 @@ Test User : (user@lager.app / changeme123)
 - `git branch chore/pub-upgrade-safe`         neuen Branch "chore/pub-upgrade-safe" erstellen
 - `git switch chore/pub-upgrade-safe`         zum Branch wechseln
 
+
+### zurücknehmen
+- git checkout -- <dateiname>`                nimmt lokal gemachte änderungen zurück.
+ 
 ***
 
 ## Entwicklungsumgebung und Dependancys updaten
