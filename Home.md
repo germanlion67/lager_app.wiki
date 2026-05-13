@@ -4,6 +4,7 @@
 
 * [Übersetzungs-Prompt in Markdown](https://github.com/germanlion67/lager_app/wiki/%C3%9Cbersetzungsprompt-in-Markdown)
 
+* [Prompt MarkDown‐Formater](https://github.com/germanlion67/lager_app/wiki/Prompt-MarkDown%E2%80%90Formater-DeepSeekR1)
 
 ***
 
