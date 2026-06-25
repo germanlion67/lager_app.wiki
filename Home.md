@@ -30,7 +30,7 @@ Test User : (user@lager.app / changeme123)
 - `git add -u`  Staged nur: Änderungen an bereits bekannten Dateien inklusive Löschungen
 - `git add -A`  Staged:     alles, also neue, geänderte und gelöschte Dateien
 
-- `git add datei.xxx`  &  `git commit --amend --no-edit`   Datei in den vorherigen Commit nachtragen
+- `git add datei.xxx`  &  `git commit --amend --no-edit`  & `git push --force-with-lease`  Datei in den vorherigen Commit nachtragen
 
 ### Kontrolle
 - `git log --oneline -5`        letzten 5 Commits prüfen
