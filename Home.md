@@ -6,6 +6,8 @@
 
 * [Prompt MarkDown‐Formater](https://github.com/germanlion67/lager_app/wiki/Prompt-MarkDown%E2%80%90Formater-DeepSeekR1)
 
+* [Visual Studio Code – Shortcuts](https://github.com/germanlion67/lager_app/wiki/Visual-Studio-Code-%E2%80%93-Shortcuts)
+
 ***
 
 ## Projekt interna
