@@ -1,6 +1,6 @@
 # WSL2 Backup und Wiederherstellung
 
-_! USERNAME durch den eigenen Usernamen ersetzen. 4 Stellen im Dokument. !_ 
+_! USERNAME durch den eigenen Usernamen ersetzen. 5 Stellen im Dokument. !_ 
 
 
 
@@ -41,37 +41,39 @@ Rename-Item '.\WSL-Backup-Recover.txt' `     'WSL-Backup-Recover.ps1'
 
 Die heruntergeladene Datei entsperren:
 
-Unblock-File .\WSL-Backup-Recover.ps1
+`Unblock-File .\WSL-Backup-Recover.ps1`
 
 Falls erforderlich, nur für das aktuelle PowerShell-Fenster die Ausführung erlauben:
 
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
 
 Eine zentral vorgegebene Unternehmensrichtlinie darf nicht umgangen werden.
 # 4. Hilfe und Prüfungen
 ## 4.1 Hilfe anzeigen
-.\WSL-Backup-Recover.ps1  .\WSL-Backup-Recover.ps1 -Action Help
+`.\WSL-Backup-Recover.ps1  .\WSL-Backup-Recover.ps1 -Action Help`
 ## 4.2 Voraussetzungen prüfen
-.\WSL-Backup-Recover.ps1 -Action Check
+`.\WSL-Backup-Recover.ps1 -Action Check`
 ## 4.3 Distributionen anzeigen
-.\WSL-Backup-Recover.ps1 -Action ListDistros  # Direkter WSL-Befehl: wsl --list --verbose
+`.\WSL-Backup-Recover.ps1 -Action ListDistros`  # Direkter WSL-Befehl: `wsl --list --verbose`
 
 Für die beschriebene Umgebung muss Debian mit VERSION 2 angezeigt werden.
 # 5. Backup erstellen
 ## 5.1 Standardaufruf
-.\WSL-Backup-Recover.ps1 -Action Backup
+`.\WSL-Backup-Recover.ps1 -Action Backup`
 
 Standardwerte: Distribution Debian, Backupordner C:\Backup\WSL und maximal 5 Sicherungen.
 ## 5.2 Vollständiger Aufruf
 .\WSL-Backup-Recover.ps1 `     -Action Backup `     -Distro Debian `     -BackupPath C:\Backup\WSL `     -Keep 5
+
+
 ## 5.3 Was das Skript ausführt
 Prüfung, ob Debian registriert ist.
 
 Erstellung des Backupordners, falls er fehlt.
 
-wsl --shutdown für einen konsistenten Export.
+`wsl --shutdown` für einen konsistenten Export.
 
-wsl --export in eine datierte TAR-Datei.
+`wsl --export` in eine datierte TAR-Datei.
 
 SHA-256-Berechnung nach erfolgreichem Export.
 
@@ -92,37 +94,37 @@ Der berechnete Wert muss mit dem Eintrag für dieselbe TAR-Datei in C:\Backup\WS
 ## 7.1 Test starten
 .\WSL-Backup-Recover.ps1 `     -Action TestRestore `     -BackupFile C:\Backup\WSL\Debian_2026-12-01_080413.tar
 
-Standardmäßig wird unter dem Namen Debian-Test nach C:\WSL\Debian-Test importiert. Die Prüfung läuft explizit als germanlion67, weil eine importierte Distribution zunächst als root starten kann.
+Standardmäßig wird unter dem Namen Debian-Test nach C:\WSL\Debian-Test importiert. Die Prüfung läuft explizit als USERNAME, weil eine importierte Distribution zunächst als root starten kann.
 ## 7.2 Automatisch geprüfte Bestandteile
 Benutzer und Home-Verzeichnis
 
-~/dev/HomeAssistant_wgb
+`~/dev/HomeAssistant_wgb`
 
 Git-Repository .git
 
-git --version
+`git --version`
 
-node --version
+`node --version`
 
-npm --version
+`npm --version`
 
-npx --version
+`npx --version`
 
-~/.nvm
+`~/.nvm`
 
-~/.ssh
+`~/.ssh`
 
-~/dev/HomeAssistant_wgb/.mcp.json
+`~/dev/HomeAssistant_wgb/.mcp.json`
 
 Bei einem Fehler bleibt Debian-Test absichtlich registriert, damit die Ursache untersucht werden kann. Bei Erfolg wird Debian-Test nicht automatisch gelöscht. Das verhindert, dass ein positiver Test unbemerkt entfernt wird, bevor die Ausgabe geprüft wurde.
 # 8. Manueller Zusatztest
-wsl -d Debian-Test -u germanlion67
+`wsl -d Debian-Test -u USERNAME`
 
-whoami pwd ls -la ~/dev/HomeAssistant_wgb git --version node --version npm --version npx --version git config --global --list ls -la ~/.ssh
+`whoami pwd ls -la ~/dev/HomeAssistant_wgb git --version node --version npm --version npx --version git config --global --list ls -la ~/.ssh`
 
 Keine privaten SSH-Schlüssel, Tokens oder Zugangsdaten in Chats, E-Mails oder Tickets kopieren. Für die Kontrolle genügt das Vorhandensein der erwarteten Dateien.
 # 9. Testdistribution sicher entfernen
-.\WSL-Backup-Recover.ps1 -Action RemoveTest
+`.\WSL-Backup-Recover.ps1 -Action RemoveTest`
 
 Das Skript zeigt den Namen der zu löschenden Testdistribution und verlangt exakt:
 
@@ -130,7 +132,7 @@ LOESCHEN
 
 Debian-Test wird beendet.
 
-wsl --unregister Debian-Test wird ausgeführt.
+`wsl --unregister Debian-Test` wird ausgeführt.
 
 C:\WSL\Debian-Test wird erst danach entfernt.
 
@@ -140,7 +142,7 @@ Nicht manuell wsl --unregister Debian eingeben. Dieser Befehl würde die produkt
 # 10. Wiederherstellung auf einem neuen PC
 PowerShell als Administrator öffnen und WSL installieren:
 
-wsl --install
+`wsl --install`
 
 Windows neu starten, falls angefordert.
 
@@ -148,11 +150,11 @@ Skript, TAR-Datei und Hash.txt auf den neuen PC kopieren.
 
 Skript entsperren und Voraussetzungen prüfen:
 
-Unblock-File .\WSL-Backup-Recover.ps1 .\WSL-Backup-Recover.ps1 -Action Check
+`Unblock-File .\WSL-Backup-Recover.ps1` `.\WSL-Backup-Recover.ps1 -Action Check`
 
 Backup importieren:
 
-.\WSL-Backup-Recover.ps1 `     -Action Restore `     -Distro Debian `     -BackupFile C:\Backup\WSL\Debian_YYYY-MM-DD_HHMMSS.tar `     -InstallPath D:\WSL\Debian
+`.\WSL-Backup-Recover.ps1 `     -Action Restore `     -Distro Debian `     -BackupFile C:\Backup\WSL\Debian_YYYY-MM-DD_HHMMSS.tar `     -InstallPath D:\WSL\Debian`
 
 Importierte Distribution kontrollieren:
 
@@ -207,6 +209,18 @@ Erwartete Ausgabe: USERNAME
 
 ☐  C:\Backup zusätzlich auf externes, verschlüsseltes Laufwerk kopiert.
 # 14. Kompakte Befehlsübersicht
-# Prüfen .\WSL-Backup-Recover.ps1 -Action Check  # Sichern .\WSL-Backup-Recover.ps1 -Action Backup  # Backups anzeigen .\WSL-Backup-Recover.ps1 -Action ListBackups  # Restore testen .\WSL-Backup-Recover.ps1 -Action TestRestore -BackupFile C:\Backup\WSL\Debian_....tar  # Test entfernen .\WSL-Backup-Recover.ps1 -Action RemoveTest  # Auf neuem PC wiederherstellen .\WSL-Backup-Recover.ps1 -Action Restore -Distro Debian -BackupFile C:\Backup\WSL\Debian_....tar -InstallPath D:\WSL\Debian
+ 
+Prüfen   `.\WSL-Backup-Recover.ps1 -Action Check`
+
+Sichern `.\WSL-Backup-Recover.ps1 -Action Backup`
+ 
+Backups anzeigen `.\WSL-Backup-Recover.ps1 -Action ListBackups`
+
+Restore testen `.\WSL-Backup-Recover.ps1 -Action TestRestore -BackupFile C:\Backup\WSL\Debian_....tar`
+
+Test entfernen `.\WSL-Backup-Recover.ps1 -Action RemoveTest`
+
+Auf neuem PC wiederherstellen `.\WSL-Backup-Recover.ps1 -Action Restore -Distro Debian -BackupFile C:\Backup\WSL\Debian_....tar -InstallPath D:\WSL\Debian`
+
 
 PowerShell-Hinweis: Für einen Zeilenumbruch innerhalb eines Befehls wird der Backtick ` verwendet. Ein Backslash \ ist kein PowerShell-Zeilenfortsetzungszeichen.
