@@ -1,6 +1,6 @@
 # WSL2 Backup und Wiederherstellung
 
-_! USERNAME durch den eigenen Usernamen ersetzen. 5 Stellen im Dokument. !_ 
+_! USERNAME durch den eigenen Usernamen ersetzen. 6 Stellen im Dokument. !_ 
 
 
 
