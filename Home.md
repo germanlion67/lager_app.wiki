@@ -8,6 +8,8 @@
 
 * [Visual Studio Code – Shortcuts](https://github.com/germanlion67/lager_app/wiki/Visual-Studio-Code-%E2%80%93-Shortcuts)
 
+* [text](url)
+
 ***
 
 ## Projekt interna
